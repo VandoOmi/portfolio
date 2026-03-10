@@ -1,23 +1,80 @@
+---
+interface Props {
+	title?: string;
+	description?: string;
+}
+
+const { title = "Miguel van Doorn | Junior Developer", description = "Portfolio von Miguel van Doorn – Junior Developer mit Erfahrung in BC AL, Java und RPGLE." } = Astro.props;
+---
+
 <!doctype html>
-<html lang="en">
+<html lang="de">
 	<head>
 		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
+		<meta name="description" content={description} />
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+		<title>{title}</title>
 	</head>
 	<body>
 		<slot />
 	</body>
 </html>
 
-<style>
-	html,
-	body {
+<style is:global>
+	:root {
+		--color-bg: #FAFAF9;
+		--color-bg-alt: #FFFFFF;
+		--color-text: #1C1917;
+		--color-text-muted: #78716C;
+		--color-accent: #EA580C;
+		--color-accent-light: #FB923C;
+		--color-accent-dark: #C2410C;
+		--color-accent-bg: #FFF7ED;
+		--color-border: #E7E5E4;
+		--font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+		--max-width: 1100px;
+		--radius: 12px;
+	}
+
+	*, *::before, *::after {
+		box-sizing: border-box;
 		margin: 0;
-		width: 100%;
-		height: 100%;
+		padding: 0;
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		font-family: var(--font-sans);
+		background-color: var(--color-bg);
+		color: var(--color-text);
+		line-height: 1.6;
+		-webkit-font-smoothing: antialiased;
+	}
+
+	a {
+		color: var(--color-accent);
+		text-decoration: none;
+		transition: color 0.2s;
+	}
+
+	a:hover {
+		color: var(--color-accent-dark);
+	}
+
+	img {
+		max-width: 100%;
+		display: block;
+	}
+
+	::selection {
+		background-color: var(--color-accent);
+		color: white;
 	}
 </style>

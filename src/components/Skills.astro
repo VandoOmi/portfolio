@@ -1,0 +1,174 @@
+---
+const skills = [
+	{
+		name: "BC AL",
+		description: "Business Central Entwicklung mit AL Language – Extensions, Codeunits, Reports und API-Integrationen.",
+		level: 55,
+		icon: "📊",
+	},
+	{
+		name: "Java",
+		description: "Objektorientierte Entwicklung, Spring-Grundlagen und Arbeit mit APIs und Datenbanken.",
+		level: 65,
+		icon: "☕",
+	},
+	{
+		name: "RPGLE",
+		description: "IBM iSeries Programmierung – Datenverarbeitung, Programme und Service-Programme.",
+		level: 75,
+		icon: "🖥️",
+	},
+	{
+		name: "SQL",
+		description: "Datenbankabfragen, Stored Procedures und Datenmodellierung.",
+		level: 60,
+		icon: "🗄️",
+	},
+	{
+		name: "Git",
+		description: "Versionskontrolle, Branching-Strategien und kollaborative Entwicklung.",
+		level: 70,
+		icon: "🔀",
+	},
+	{
+		name: "Web-Grundlagen",
+		description: "HTML, CSS, JavaScript – Grundkenntnisse für Frontend-Entwicklung und Web-Projekte.",
+		level: 45,
+		icon: "🌐",
+	},
+	{
+		name: "DevOps-Grundlagen",
+		description: "Grundkenntnisse in CI/CD, Containerisierung und Automatisierung von Entwicklungsprozessen.",
+		level: 60,
+		icon: "⚙️",
+	},
+	{
+		name: "Modernisierung von der IBMi Workflow",
+		description: "Wie der IBMi-Workflow mit modernen Tools und Technologien verbessert werden kann.",
+		level: 80,
+		icon: "🔄",
+	},
+	{
+		name: "Python",
+		description: "Grundkenntnisse in Python.",
+		level: 50,
+		icon: "🐍",
+	},
+].sort((a, b) => b.level - a.level);
+---
+
+<section id="skills" class="skills">
+	<div class="skills-inner">
+		<h2 class="section-title">Skills & Technologien</h2>
+		<div class="skills-grid">
+			{skills.map((skill) => (
+				<div class="skill-card">
+					<div class="skill-header">
+						<span class="skill-icon">{skill.icon}</span>
+						<h3>{skill.name}</h3>
+					</div>
+					<p>{skill.description}</p>
+					<div class="skill-bar">
+						<div class="skill-bar-fill" style={`width: ${skill.level}%; background: hsl(${skill.level * 0.6}, 85%, 50%)`}></div>
+					</div>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.skills {
+		padding: 6rem 1.5rem;
+		background: var(--color-bg-alt);
+	}
+
+	.skills-inner {
+		max-width: var(--max-width);
+		margin: 0 auto;
+	}
+
+	.section-title {
+		font-size: 2rem;
+		font-weight: 800;
+		margin-bottom: 3rem;
+		position: relative;
+		display: inline-block;
+	}
+
+	.section-title::after {
+		content: '';
+		position: absolute;
+		bottom: -8px;
+		left: 0;
+		width: 60px;
+		height: 4px;
+		background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+		border-radius: 2px;
+	}
+
+	.skills-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+		gap: 1.5rem;
+	}
+
+	.skill-card {
+		background: var(--color-bg);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		padding: 1.75rem;
+		transition: all 0.3s;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.skill-card:hover {
+		transform: translateY(-4px);
+		box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+		border-color: var(--color-accent-light);
+	}
+
+	.skill-header {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.skill-icon {
+		font-size: 1.5rem;
+	}
+
+	.skill-header h3 {
+		font-size: 1.1rem;
+		font-weight: 700;
+	}
+
+	.skill-card p {
+		color: var(--color-text-muted);
+		font-size: 0.9rem;
+		line-height: 1.6;
+		margin-bottom: 1.25rem;
+		flex-grow: 1;
+	}
+
+	.skill-bar {
+		height: 6px;
+		background: var(--color-border);
+		border-radius: 3px;
+		overflow: hidden;
+	}
+
+	.skill-bar-fill {
+		height: 100%;
+		border-radius: 3px;
+		transition: width 1s ease;
+	}
+
+	@media (max-width: 768px) {
+		.skills-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

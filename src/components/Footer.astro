@@ -1,0 +1,65 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+	<div class="footer-inner">
+		<p class="footer-text">
+			&copy; {year} Miguel van Doorn. Mit ❤️ und <a href="https://astro.build" target="_blank" rel="noopener">Astro</a> gebaut.
+		</p>
+		<div class="footer-links">
+			<a href="#about">Über mich</a>
+			<a href="#skills">Skills</a>
+			<a href="#experience">Erfahrung</a>
+			<a href="#contact">Kontakt</a>
+		</div>
+	</div>
+</footer>
+
+<style>
+	.footer {
+		border-top: 1px solid var(--color-border);
+		padding: 2.5rem 1.5rem;
+		background: var(--color-bg-alt);
+	}
+
+	.footer-inner {
+		max-width: var(--max-width);
+		margin: 0 auto;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.footer-text {
+		color: var(--color-text-muted);
+		font-size: 0.85rem;
+	}
+
+	.footer-text a {
+		font-weight: 600;
+	}
+
+	.footer-links {
+		display: flex;
+		gap: 1.5rem;
+	}
+
+	.footer-links a {
+		color: var(--color-text-muted);
+		font-size: 0.85rem;
+		font-weight: 500;
+	}
+
+	.footer-links a:hover {
+		color: var(--color-accent);
+	}
+
+	@media (max-width: 768px) {
+		.footer-inner {
+			flex-direction: column;
+			gap: 1rem;
+			text-align: center;
+		}
+	}
+</style>

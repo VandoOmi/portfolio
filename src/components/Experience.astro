@@ -1,0 +1,192 @@
+---
+const experiences = [
+	{
+		role: "Junior Developer",
+		company: "acadon AG",
+		period: "2025 - Heute",
+		description: "Entwicklung und Wartung von Business Central Extensions mit AL. Pflege von RPGLE-Programmen auf IBM iSeries. Sowie Enthancen von Workflow in der IBMi Welt. Im Berufsschulkontext setze ich mich weiter mit Java auseinander",
+		tags: ["BC AL", "RPGLE", "Git", "Java"],
+		current: true,
+	},
+	{
+		role: "Schulische Ausbildung",
+		company: "Schulzentrum Utbremen - Matematisch Technischer Assistent",
+		period: "2023 - 2025",
+		description: "Grundlagen der Softwareentwicklung erlernt. Erste Projekte in Java und Einführung in ERP-Systeme und Datenbankentwicklung. Sowie einführung in RestApis mit Java Spring Boot",
+		tags: ["Java", "SQL", "Grundlagen"],
+		current: false,
+	},
+];
+---
+
+<section id="experience" class="experience">
+	<div class="experience-inner">
+		<h2 class="section-title">Erfahrung</h2>
+		<div class="timeline">
+			{experiences.map((exp) => (
+				<div class:list={["timeline-item", { current: exp.current }]}>
+					<div class="timeline-dot"></div>
+					<div class="timeline-content">
+						<div class="timeline-header">
+							<div>
+								<h3>{exp.role}</h3>
+								<p class="company">{exp.company}</p>
+							</div>
+							<span class="period">{exp.period}</span>
+						</div>
+						<p class="description">{exp.description}</p>
+						<div class="tags">
+							{exp.tags.map((tag) => (
+								<span class="tag">{tag}</span>
+							))}
+						</div>
+					</div>
+				</div>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.experience {
+		padding: 6rem 1.5rem;
+	}
+
+	.experience-inner {
+		max-width: var(--max-width);
+		margin: 0 auto;
+	}
+
+	.section-title {
+		font-size: 2rem;
+		font-weight: 800;
+		margin-bottom: 3rem;
+		position: relative;
+		display: inline-block;
+	}
+
+	.section-title::after {
+		content: '';
+		position: absolute;
+		bottom: -8px;
+		left: 0;
+		width: 60px;
+		height: 4px;
+		background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+		border-radius: 2px;
+	}
+
+	.timeline {
+		display: flex;
+		flex-direction: column;
+		gap: 2rem;
+		position: relative;
+		padding-left: 2rem;
+	}
+
+	.timeline::before {
+		content: '';
+		position: absolute;
+		left: 7px;
+		top: 0;
+		bottom: 0;
+		width: 2px;
+		background: var(--color-border);
+	}
+
+	.timeline-item {
+		position: relative;
+	}
+
+	.timeline-dot {
+		position: absolute;
+		left: -2rem;
+		top: 1.75rem;
+		width: 16px;
+		height: 16px;
+		border-radius: 50%;
+		background: var(--color-border);
+		border: 3px solid var(--color-bg);
+		transform: translateX(-0.5px);
+	}
+
+	.timeline-item.current .timeline-dot {
+		background: var(--color-accent);
+		box-shadow: 0 0 0 4px rgba(234, 88, 12, 0.2);
+	}
+
+	.timeline-content {
+		background: var(--color-bg-alt);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		padding: 2rem;
+		transition: all 0.3s;
+	}
+
+	.timeline-item.current .timeline-content {
+		border-color: rgba(234, 88, 12, 0.2);
+	}
+
+	.timeline-content:hover {
+		transform: translateX(4px);
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+	}
+
+	.timeline-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-start;
+		margin-bottom: 1rem;
+		gap: 1rem;
+	}
+
+	h3 {
+		font-size: 1.15rem;
+		font-weight: 700;
+	}
+
+	.company {
+		color: var(--color-accent);
+		font-weight: 500;
+		font-size: 0.9rem;
+		margin-top: 0.2rem;
+	}
+
+	.period {
+		font-size: 0.8rem;
+		color: var(--color-text-muted);
+		background: var(--color-bg);
+		padding: 0.3rem 0.8rem;
+		border-radius: 999px;
+		white-space: nowrap;
+		font-weight: 500;
+	}
+
+	.description {
+		color: var(--color-text-muted);
+		font-size: 0.95rem;
+		line-height: 1.7;
+		margin-bottom: 1.25rem;
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+	}
+
+	.tag {
+		font-size: 0.78rem;
+		font-weight: 600;
+		padding: 0.3rem 0.75rem;
+		border-radius: 6px;
+		background: var(--color-accent-bg);
+		color: var(--color-accent);
+	}
+
+	@media (max-width: 768px) {
+		.timeline-header {
+			flex-direction: column;
+		}
+	}
+</style>

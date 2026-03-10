@@ -1,0 +1,126 @@
+---
+
+---
+
+<section id="about" class="about">
+	<div class="about-inner">
+		<h2 class="section-title">Über mich</h2>
+		<div class="about-content">
+			<div class="about-text">
+				<p>
+					Hallo! Ich bin Miguel, ein motivierter Junior Developer, der es liebt, 
+					technische Herausforderungen zu meistern und elegante Lösungen zu entwickeln.
+				</p>
+				<p>
+					Meine Reise in die Softwareentwicklung hat mich durch verschiedene Technologien 
+					geführt – von der Business-Central-Entwicklung mit AL über Java-Projekte bis hin 
+					zur Arbeit mit RPGLE auf IBM-Systemen.
+				</p>
+				<p>
+					Ich bringe Begeisterung für effizienten Workflow, sauberen Code und kontinuierliches 
+                    Lernen mit. Mein Ziel ist es, mich ständig weiterzuentwickeln und einen positiven 
+                    Beitrag zu jedem Projekt zu leisten, an dem ich arbeite.
+				</p>
+			</div>
+			<div class="about-details">
+				<div class="detail-item">
+					<span class="detail-label">Name</span>
+					<span class="detail-value">Miguel van Doorn</span>
+				</div>
+				<div class="detail-item">
+					<span class="detail-label">Rolle</span>
+					<span class="detail-value">Junior Developer</span>
+				</div>
+				<div class="detail-item">
+					<span class="detail-label">Schwerpunkte</span>
+					<span class="detail-value">BC AL, Java, RPGLE</span>
+				</div>
+				<div class="detail-item">
+					<span class="detail-label">Sprachen</span>
+					<span class="detail-value">Deutsch, Englisch</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.about {
+		padding: 6rem 1.5rem;
+	}
+
+	.about-inner {
+		max-width: var(--max-width);
+		margin: 0 auto;
+	}
+
+	.section-title {
+		font-size: 2rem;
+		font-weight: 800;
+		margin-bottom: 3rem;
+		position: relative;
+		display: inline-block;
+	}
+
+	.section-title::after {
+		content: '';
+		position: absolute;
+		bottom: -8px;
+		left: 0;
+		width: 60px;
+		height: 4px;
+		background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
+		border-radius: 2px;
+	}
+
+	.about-content {
+		display: grid;
+		grid-template-columns: 1.2fr 1fr;
+		gap: 4rem;
+		align-items: start;
+	}
+
+	.about-text p {
+		color: var(--color-text-muted);
+		margin-bottom: 1.2rem;
+		font-size: 1.05rem;
+		line-height: 1.8;
+	}
+
+	.about-details {
+		background: var(--color-bg-alt);
+		border: 1px solid var(--color-border);
+		border-radius: var(--radius);
+		padding: 2rem;
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+
+	.detail-item {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.detail-label {
+		font-size: 0.8rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--color-accent);
+	}
+
+	.detail-value {
+		font-size: 1rem;
+		font-weight: 500;
+		color: var(--color-text);
+	}
+
+	@media (max-width: 768px) {
+		.about-content {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+	}
+</style>
